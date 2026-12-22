@@ -117,10 +117,9 @@ public class SwerveDrivetrain extends DriveTrainInterface {
 
       if (mtrClass == TalonFX.class) {
         modules[i] = newTalonFXModule(mc[i], canCoders[i]);
-        continue;
       }
-
-      modules[i] = new SwerveModuleMK3(
+      else {
+        modules[i] = new SwerveModuleMK3(
           mtrClass,
           // handle either flex or max for modules
           (mtrClass == SparkMax.class) ? new SparkMax(mc[i].DRIVE_MOTOR_ID, MotorType.kBrushless) : 
@@ -135,7 +134,7 @@ public class SwerveDrivetrain extends DriveTrainInterface {
           mc[i].kDriveMotorInvert,
           mc[i].id.toString(),
           mc[i].wheelFactor);
-
+      }
       /* Speed up signals to an appropriate rate */
       // long term wip BaseStatusSignal.setUpdateFrequencyForAll(100,
       // canCoders[i].getPosition(), canCoders[i].getVelocity());
